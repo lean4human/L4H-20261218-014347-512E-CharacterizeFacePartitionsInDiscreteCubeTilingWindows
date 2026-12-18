@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The all-zero word represents the whole cube. Each nonzero coordinate fixes a vertex coordinate, and the empty coordinate product gives one point in dimension zero.",
+      "clause": "signed-faces",
+      "conclusion": "The sets represented by the word are the actual faces of equation (2.1). Their coordinate projections recover the word uniquely, and every nonempty face of the source cube is reached.",
+      "definitions": "The integer intervals from zero to one express u in the cube and u plus y in the cube. The factors for y equal to minus one, zero, and one are respectively the upper singleton, the entire two-point set, and the lower singleton.",
+      "dependencies": "The definition follows Section 2.1, equation (2.1), directly. The pinned module proves injectivity of the signed-face map at lines 74 through 101.",
+      "hypotheses": "The signed word subtype imposes precisely the difference-cube bounds. Every word admits a vertex because all coordinate factors are nonempty.",
+      "nonvacuity": "In dimension one, the two nonzero words give different singleton sets. Reversing their signs would switch them and change the matching with tile origins.",
+      "quantifiers": "In every natural dimension the word is an integer function with the stated bounds at every coordinate. Both vertex inequalities in the face definition are coordinatewise.",
+      "scope_and_credit": "The definitions come from Grytczuk, Kisielewicz, and Przesławski. Face equality retains coordinate positions and values, preserving the source notion of an actual face.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No block can be empty because the binary cube has a vertex in every dimension. The hypothesis holds vacuously for an empty family, whose failure is decided by the biconditional.",
+      "clause": "partitions-of-the-cube",
+      "conclusion": "Every vertex belongs to exactly one face of every candidate block. The outer family need not be ordered for this condition or for the later comparison.",
+      "definitions": "A block is a set of subsets of integer points. Requiring it to be contained in the range of the face map restricts its members to the source's actual faces.",
+      "dependencies": "The paragraph following equation (2.4) identifies the source blocks as partitions of the binary cube. Theorem 2.1 establishes the source outer partition for actual windows.",
+      "hypotheses": "Each block must partition the binary cube. The stronger outer property in Question 10.1, that the blocks partition all faces, follows on either successful side of the target equivalence.",
+      "nonvacuity": "The full cube as a single face is one valid block, and the set of all singleton vertices is another valid block in positive dimension.",
+      "quantifiers": "The antecedent in wishpool_target_prop applies the block predicate to every B in Q, and the block predicate applies unique existence to every vertex of the cube.",
+      "scope_and_credit": "The target tests the source family together with other sets of internally valid blocks. Theorem 2.1 and the verified sufficiency argument ensure the same realizable families as the original question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative coordinates are admitted, and in dimension zero the unique origin must be present for the unique lattice point to be covered.",
+      "clause": "discrete-tiling",
+      "conclusion": "IsTiling is equivalent to the translates indexed by T partitioning the full integer lattice, as in the definition preceding equation (2.2).",
+      "definitions": "The vertex map identifies the bit type with the binary cube. For fixed x the equation x equals origin plus vertex gives a bijection between covering origins and the bit witnesses in IsTiling.",
+      "dependencies": "The tiling clause is the definition in Section 2.1 before equation (2.2). The pinned module states the same unique bit witness at lines 59 and 60.",
+      "hypotheses": "T is an arbitrary set of integer points. Membership and the unique-remainder condition express the tiling assumption for every covered point.",
+      "nonvacuity": "The lattice of all coordinatewise even points satisfies the predicate because the bit witness is the parity remainder in each coordinate.",
+      "quantifiers": "Unique covering is required at every integer point. The witness is a bit vector and its origin is determined by subtracting the corresponding binary vertex.",
+      "scope_and_credit": "The paper's discrete tiling definition permits arbitrary origin sets. Periodicity of a witness is a property of the construction for this question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range is a singleton in dimension zero. In dimension one with even origins and shift zero, the even label sees the whole face and the odd label sees the two signed singleton faces.",
+      "clause": "unindexed-window",
+      "conclusion": "The window is the set of blocks at the points of the translated binary cube. Uniqueness of the label for each face, together with nonempty blocks, gives injectivity of the block map.",
+      "definitions": "The image in windowBlock produces actual face sets. Injectivity of the face map makes membership of face y equivalent to the single stated test on the origin.",
+      "dependencies": "Equation (2.3) gives the sign and origin membership, and Theorem 2.1 gives uniqueness across labels. The pinned proof uses face_mem_windowBlock and windowBlock_injective.",
+      "hypotheses": "A tiling ensures each block is a partition and nonempty. For fixed y, apply unique covering at z plus the all-ones vector minus y and complement the bit witness to see that face y belongs to exactly one label.",
+      "nonvacuity": "Every actual window contains one occurrence of each of the three-to-the-d actual faces. In positive dimension the labels give distinct blocks, so taking a set range retains every block.",
+      "quantifiers": "For each binary label b and each signed word y, the relevant point is z plus vertex b and the origin test is z plus vertex b minus y. The range runs over all binary labels.",
+      "scope_and_credit": "Theorem 2.1 is due to the three source authors. The frozen target uses equality with the unindexed family, preserving actual face sets through the set range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All queried origins are in the coordinate interval from minus one through two, a full system of residues modulo four in each coordinate. Hence periodic repetition preserves both membership and absence on the entire window. Empty products give the same implication in dimension zero.",
+      "clause": "realizability-iff-compatible-labeling",
+      "conclusion": "For necessity use the genuine block map, which is injective by Theorem 2.1 and has range Q. Equal relative origins give the same membership test after adding z. For sufficiency, retain the origins b minus y from positive entries. The previous unique covering argument tiles the local box by intersections, and repeating the origins modulo four produces a global tiling preserving every queried incidence at shift zero.",
+      "definitions": "For a fixed labeling the relative origin of an entry is b minus y, using the vertex embedding. Compatibility identifies the truth values of face membership for all representations of that origin. An injective map with range Q gives precisely a bijection from the cube onto the unordered family.",
+      "dependencies": "Shift the recovered origins by the all-ones vector to obtain words from zero through three, with the fleet window based at z minus that vector. Their intersections with the shifted inner box from one through three form a partition into proper boxes. Each box contains one corner with coordinates one or three, giving two-to-the-d boxes. The minimal-partition result cited in the proof of Kisielewicz's Proposition 2.3(a) gives pairwise complementary sections and hence a fleet code. Part (b) realizes that code periodically. Trureturing proves the periodic step directly by cover counts and states both implications at lines 837 through 851.",
+      "hypotheses": "Range equality transfers the block hypothesis to each labeled block. For x equal to b plus u in the box from zero through two, candidate origins have form x minus v for binary v. These entries correspond to the faces F_(v-u) through u. Exactly one of those faces occurs in the block at b.",
+      "nonvacuity": "The family from even origins supplies a witness in each dimension. A one-block family in dimension one can satisfy the block hypothesis while failing both conclusions, since an actual window has two distinct blocks.",
+      "quantifiers": "For every natural dimension and candidate Q satisfying the block predicate, the left side asks for some origin set and shift. The right side asks for some labeling with range Q and imposes compatibility on every pair of labels and signed words with equal relative origins.",
+      "scope_and_credit": "The criterion answers the first sentence of Question 10.1. Credit for the question and necessary face bookkeeping goes to the three paper authors. Kisielewicz supplies the periodic construction through fleet codes. Loning's Trureturing commit supplies the formal proof of the equivalence, whose orientation is reversed in the frozen target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0ead18349ccdaafd245283395facfc9df42911176c74f72758fefa2998b0db69",
+  "repository": "lean4human/L4H-20261218-014347-512E-CharacterizeFacePartitionsInDiscreteCubeTilingWindows",
+  "reviewer_operation": "site-review-MiU19ElLkamWyor7uaq6zVYeKTNSOv4S_i2wHwH-xUA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five findings cover the entire frozen mathematical statement and its assumptions, from the source cube and actual signed faces through the block partitions, integer-lattice tiling, unordered window, and both implications of the compatibility criterion. Equations (2.1) and (2.3) and Theorem 2.1 identify the source objects and the outer partition condition in Question 10.1. The construction below shows that the biconditional answers the first sentence even for the enlarged class of candidate families. The second sentence is a different question about a fixed tiling and varying shifts.",
+  "source_digest": "641fec799d3941306cced9dbc265ce6b84365a545452fceafbe73102c16d7b3c",
+  "target_id": "proposition"
+}

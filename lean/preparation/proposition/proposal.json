@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\in\\mathbb{N}$ and $K_d=\\{0,1\\}^d\\subseteq\\mathbb{Z}^d$. For each $y\\in\\{-1,0,1\\}^d$, define the signed face $F_y=\\{u\\in K_d:u+y\\in K_d\\}$. Let $\\mathscr{K}_d$ be the set of these faces.",
+      "id": "signed-faces",
+      "lean_fragment": "def CubeWindow.face {d : ℕ} (y : CubeWindow.FaceWord d) : Set (CubeWindow.Point d) :=\n  {u | ∀ i, (0 ≤ u i ∧ u i ≤ 1) ∧ (0 ≤ u i + y.val i ∧ u i + y.val i ≤ 1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal Q$ be an unordered set of blocks $B\\subseteq\\mathscr{K}_d$, each of which partitions $K_d$. Thus each vertex of $K_d$ belongs to exactly one face in each block.",
+      "id": "partitions-of-the-cube",
+      "lean_fragment": "def CubeWindow.IsFacePartition {d : ℕ} (B : CubeWindow.FaceBlock d) : Prop :=\n  B ⊆ Set.range CubeWindow.face ∧\n    ∀ u : CubeWindow.Bits d, ∃! F : Set (CubeWindow.Point d), F ∈ B ∧ CubeWindow.vertex u ∈ F",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set of origins $T\\subseteq\\mathbb{Z}^d$ defines a discrete cube tiling when each lattice point belongs to exactly one translate $K_d+t$ with $t\\in T$.",
+      "id": "discrete-tiling",
+      "lean_fragment": "def CubeWindow.IsTiling {d : ℕ} (T : Set (CubeWindow.Point d)) : Prop :=\n  ∀ x : CubeWindow.Point d, ∃! b : CubeWindow.Bits d, x - CubeWindow.vertex b ∈ T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\Pi_a^T=\\{F_y:y\\in\\{-1,0,1\\}^d,\\ a-y\\in T\\}$ for the block seen from $a\\in\\mathbb{Z}^d$.",
+      "id": "unindexed-window",
+      "lean_fragment": "def CubeWindow.windowBlock {d : ℕ} (T : Set (CubeWindow.Point d)) (z : CubeWindow.Point d)\n    (b : CubeWindow.Bits d) : CubeWindow.FaceBlock d :=\n  CubeWindow.face '' {y : CubeWindow.FaceWord d | z + CubeWindow.vertex b - y.val ∈ T}\n\ndef CubeWindow.windowPartition {d : ℕ} (T : Set (CubeWindow.Point d))\n    (z : CubeWindow.Point d) : Set (CubeWindow.FaceBlock d) :=\n  Set.range (CubeWindow.windowBlock T z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that there exist a discrete cube tiling with origins $T$ and a shift $z\\in\\mathbb{Z}^d$ with\n$$\\mathcal Q=\\{\\Pi_{z+b}^T:b\\in K_d\\}$$\nif and only if there is a bijection $P:K_d\\to\\mathcal Q$ such that for all $b,c\\in K_d$ and $y,w\\in\\{-1,0,1\\}^d$,\n$$b-y=c-w\\ \\Longrightarrow\\ \\bigl(F_y\\in P(b)\\ \\Longleftrightarrow\\ F_w\\in P(c)\\bigr).$$",
+      "id": "realizability-iff-compatible-labeling",
+      "lean_fragment": "def CubeWindow.Compatible {d : ℕ} (P : CubeWindow.Bits d → CubeWindow.FaceBlock d) : Prop :=\n  ∀ b c : CubeWindow.Bits d, ∀ y w : CubeWindow.FaceWord d,\n    CubeWindow.vertex b - y.val = CubeWindow.vertex c - w.val →\n      (CubeWindow.face y ∈ P b ↔ CubeWindow.face w ∈ P c)\n\ndef CubeWindow.HasCompatibleLabeling {d : ℕ} (Q : Set (CubeWindow.FaceBlock d)) : Prop :=\n  ∃ P : CubeWindow.Bits d → CubeWindow.FaceBlock d,\n    Function.Injective P ∧ Set.range P = Q ∧ CubeWindow.Compatible P\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (Q : Set (CubeWindow.FaceBlock d)),\n    (∀ B ∈ Q, CubeWindow.IsFacePartition B) →\n      ((∃ (T : Set (CubeWindow.Point d)) (z : CubeWindow.Point d),\n        CubeWindow.IsTiling T ∧ CubeWindow.windowPartition T z = Q) ↔\n        CubeWindow.HasCompatibleLabeling Q)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c52ed7a465e1638e9ed87ea4b478615712ff5966",
+  "reading": {
+    "en": {
+      "contribution": "A family can occur exactly when its blocks can be assigned bijectively to the window positions so that entries referring to the same tile origin agree. The test uses finitely many possible assignments and compares actual faces.",
+      "credit": "Jarosław Grytczuk, Andrzej P. Kisielewicz, and Krzysztof Przesławski asked the question and proved that each window uses every face exactly once. Kisielewicz supplied the fleet code construction for extending local data periodically. The Trureturing proof of the full criterion was introduced in a commit by Loning.",
+      "motivation": "A tiling of the whole integer lattice leaves a finite pattern of faces in a single window. Which families of face partitions can occur there?",
+      "statement": "A set of origins $T\\subseteq\\mathbb{Z}^d$ defines a discrete cube tiling when each lattice point belongs to exactly one translate $K_d+t$ with $t\\in T$. Write $\\Pi_a^T=\\{F_y:y\\in\\{-1,0,1\\}^d,\\ a-y\\in T\\}$ for the block seen from $a\\in\\mathbb{Z}^d$. Show that there exist a discrete cube tiling with origins $T$ and a shift $z\\in\\mathbb{Z}^d$ with\n$$\\mathcal Q=\\{\\Pi_{z+b}^T:b\\in K_d\\}$$\nif and only if there is a bijection $P:K_d\\to\\mathcal Q$ such that for all $b,c\\in K_d$ and $y,w\\in\\{-1,0,1\\}^d$,\n$$b-y=c-w\\ \\Longrightarrow\\ \\bigl(F_y\\in P(b)\\ \\Longleftrightarrow\\ F_w\\in P(c)\\bigr).$$",
+      "title": "Which families of face partitions arise in a discrete cube tiling window?"
+    },
+    "zh": {
+      "contribution": "一个面划分族能在窗口中出现，当且仅当可以把它的各个划分与窗口位置一一配对，使指向同一平铺原点的面归属记录一致。检验只需考虑有限种配对，并比较实际的面。",
+      "credit": "雅罗斯瓦夫·格雷特丘克、安杰伊·基谢列维奇和克日什托夫·普热斯瓦夫斯基提出了这个问题，并证明每个窗口中每个面恰好出现一次。基谢列维奇给出了用编码将局部数据周期延拓的方法。洛宁提交的 Trureturing 形式化证明给出了完整判据。",
+      "motivation": "整个整数格上的立方体平铺，会在一个窗口中留下有限的面划分。哪些面划分族能在这样的窗口中出现？",
+      "statement": "若每个整点恰好属于一个平移立方体 $K_d+t$（其中 $t\\in T$），就称原点集合 $T\\subseteq\\mathbb{Z}^d$ 给出一个离散立方体平铺。记从 $a\\in\\mathbb{Z}^d$ 看到的面划分为 $\\Pi_a^T=\\{F_y:y\\in\\{-1,0,1\\}^d,\\ a-y\\in T\\}$。证明存在一个原点集合为 $T$ 的离散立方体平铺和平移向量 $z\\in\\mathbb{Z}^d$，使得\n$$\\mathcal Q=\\{\\Pi_{z+b}^T:b\\in K_d\\}$$\n当且仅当存在双射 $P:K_d\\to\\mathcal Q$，使得对所有 $b,c\\in K_d$ 和 $y,w\\in\\{-1,0,1\\}^d$ 都有\n$$b-y=c-w\\ \\Longrightarrow\\ \\bigl(F_y\\in P(b)\\ \\Longleftrightarrow\\ F_w\\in P(c)\\bigr).$$",
+      "title": "离散立方体平铺的单个窗口能产生哪些面划分族？"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-014347-512E-CharacterizeFacePartitionsInDiscreteCubeTilingWindows",
+  "review_scope": {
+    "boundary_cases": "For dimension zero there is one lattice point, one bit vector, and one signed face. The one-block family containing that entire face is realizable, and the empty family fails both sides. The extreme signed coordinates give singleton factors, and relative origins fill the interval from minus one through two independently in each coordinate.",
+    "correspondence": {
+      "conclusion": "Existence of any discrete cube tiling and any shift whose unordered window family equals Q is equivalent to a bijective labeling of Q such that face memberships agree whenever the represented local origins agree.",
+      "correspondence": "The map vertex identifies bit functions with the vertices of the binary cube. Injectivity and range equality give a bijection onto Q. The signed face map is injective, so membership of an actual face in the image used for a window recovers the particular origin membership. Equality of origins after adding the common shift reduces to equality of the two relative origins.",
+      "definitions": "Section 2.1, especially equations (2.1) and (2.3), fixes the signed face and the window membership convention. The coordinate bounds in Target.lean define the same actual vertex sets. Each block is a set of those sets, and the window family is the set of resulting blocks.",
+      "hypotheses": "The dimension is natural and the candidate is an unordered set of blocks, each consisting of actual faces and partitioning the binary cube. The paper also describes the candidate as partitioning the full set of faces. Theorem 2.1 forces that property in every realization, and sufficiency forces it for any compatible labeling. Testing the larger input class gives a negative answer on every extra family.",
+      "reviewer": "site-review-MiU19ElLkamWyor7uaq6zVYeKTNSOv4S_i2wHwH-xUA",
+      "scope": "This is single-window realizability from Question 10.1, sentence one. The quantification allows arbitrary tiling origin sets. Coordinatewise period four is available for the constructed witness. The question about variation with the shift in a fixed tiling belongs to sentence two.",
+      "source_statement": "The first sentence of Question 10.1, arXiv 2611.12239 v1, printed page 21, asks which partitions of the face set into partitions of the binary cube arise as the collection at a single translate of the binary cube. The frozen manuscript gives an explicit if-and-only-if answer to that question."
+    },
+    "dependencies": "The target imports only Mathlib and defines the proposition. For necessity, Question 10.1 draws on Section 2.1 and Theorem 2.1 for face uniqueness and distinct blocks. For sufficiency, the minimal-partition argument in Kisielewicz's Proposition 2.3(a) and the periodic extension in part (b) apply after recovering compatible local origins. The pinned Trureturing theorem proves both directions via cover counts and has the reverse orientation of the target biconditional.",
+    "domains": "Points are integer functions on a finite dimension, labels and internal vertices are binary functions, and face words have coordinates minus one, zero, or one. Every block and the whole family are extensional sets. Tiling means unique covering of every point of the full integer lattice.",
+    "nonvacuity": "Even-coordinate origins give a tiling in every dimension. At dimension one the resulting family consists of the full interval as one face and the two singleton faces as another block. Also at dimension one, the family containing only the full-interval block meets the block hypothesis and fails realizability and bijective labeling.",
+    "preparer": "site-publication-c52ed7a465e1638e9ed87ea4b478615712ff5966",
+    "reviewer": "site-review-MiU19ElLkamWyor7uaq6zVYeKTNSOv4S_i2wHwH-xUA",
+    "source_sha256": "641fec799d3941306cced9dbc265ce6b84365a545452fceafbe73102c16d7b3c",
+    "target_digest": "4dd925fd1acf9abecc51a683ef23a9bd79d6c1be482d18a6fd3baff90fa3f931"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jarosław Grytczuk",
+      "Andrzej P. Kisielewicz",
+      "Krzysztof Przesławski"
+    ],
+    "locator": "arXiv 2611.12239 v1, page 21, Section 10, Question 10.1, first sentence. See also Section 2.1, equations (2.1) and (2.3) and Theorem 2.1.",
+    "path": "README.md",
+    "prior_credit": "Grytczuk, Kisielewicz, and Przesławski ask the question and prove that each actual window partitions the set of all faces. Kisielewicz’s earlier fleet-code construction, Proposition 2.3 and its proof, supplies periodic realization after the incidence entries are converted to local origins. The pinned Trureturing formalization proves the full equivalence and was introduced in a commit attributed to Loning.",
+    "revision": "c52ed7a465e1638e9ed87ea4b478615712ff5966",
+    "sha256": "641fec799d3941306cced9dbc265ce6b84365a545452fceafbe73102c16d7b3c"
+  },
+  "source_digest": "641fec799d3941306cced9dbc265ce6b84365a545452fceafbe73102c16d7b3c",
+  "sources": {
+    "README.md": {
+      "sha256": "641fec799d3941306cced9dbc265ce6b84365a545452fceafbe73102c16d7b3c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev CubeWindow.Point (d : ℕ) := Fin d → ℤ\nabbrev CubeWindow.Bits (d : ℕ) := Fin d → Fin 2\nabbrev CubeWindow.FaceWord (d : ℕ) := {y : CubeWindow.Point d // ∀ i, -1 ≤ y i ∧ y i ≤ 1}\nabbrev CubeWindow.FaceBlock (d : ℕ) := Set (Set (CubeWindow.Point d))\n\ndef CubeWindow.vertex {d : ℕ} (b : CubeWindow.Bits d) : CubeWindow.Point d :=\n  fun i => (b i).val\n\ndef CubeWindow.IsTiling {d : ℕ} (T : Set (CubeWindow.Point d)) : Prop :=\n  ∀ x : CubeWindow.Point d, ∃! b : CubeWindow.Bits d, x - CubeWindow.vertex b ∈ T\n\ndef CubeWindow.face {d : ℕ} (y : CubeWindow.FaceWord d) : Set (CubeWindow.Point d) :=\n  {u | ∀ i, (0 ≤ u i ∧ u i ≤ 1) ∧ (0 ≤ u i + y.val i ∧ u i + y.val i ≤ 1)}\n\ndef CubeWindow.IsFacePartition {d : ℕ} (B : CubeWindow.FaceBlock d) : Prop :=\n  B ⊆ Set.range CubeWindow.face ∧\n    ∀ u : CubeWindow.Bits d, ∃! F : Set (CubeWindow.Point d), F ∈ B ∧ CubeWindow.vertex u ∈ F\n\ndef CubeWindow.windowBlock {d : ℕ} (T : Set (CubeWindow.Point d)) (z : CubeWindow.Point d)\n    (b : CubeWindow.Bits d) : CubeWindow.FaceBlock d :=\n  CubeWindow.face '' {y : CubeWindow.FaceWord d | z + CubeWindow.vertex b - y.val ∈ T}\n\ndef CubeWindow.windowPartition {d : ℕ} (T : Set (CubeWindow.Point d))\n    (z : CubeWindow.Point d) : Set (CubeWindow.FaceBlock d) :=\n  Set.range (CubeWindow.windowBlock T z)\n\ndef CubeWindow.Compatible {d : ℕ} (P : CubeWindow.Bits d → CubeWindow.FaceBlock d) : Prop :=\n  ∀ b c : CubeWindow.Bits d, ∀ y w : CubeWindow.FaceWord d,\n    CubeWindow.vertex b - y.val = CubeWindow.vertex c - w.val →\n      (CubeWindow.face y ∈ P b ↔ CubeWindow.face w ∈ P c)\n\ndef CubeWindow.HasCompatibleLabeling {d : ℕ} (Q : Set (CubeWindow.FaceBlock d)) : Prop :=\n  ∃ P : CubeWindow.Bits d → CubeWindow.FaceBlock d,\n    Function.Injective P ∧ Set.range P = Q ∧ CubeWindow.Compatible P\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (Q : Set (CubeWindow.FaceBlock d)),\n    (∀ B ∈ Q, CubeWindow.IsFacePartition B) →\n      ((∃ (T : Set (CubeWindow.Point d)) (z : CubeWindow.Point d),\n        CubeWindow.IsTiling T ∧ CubeWindow.windowPartition T z = Q) ↔\n        CubeWindow.HasCompatibleLabeling Q)\n",
+    "state": "preparing",
+    "target_digest": "4dd925fd1acf9abecc51a683ef23a9bd79d6c1be482d18a6fd3baff90fa3f931"
+  },
+  "target_id": "proposition"
+}
