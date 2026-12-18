@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "4dd925fd1acf9abecc51a683ef23a9bd79d6c1be482d18a6fd3baff90fa3f931",
-      "source": {
-        "revision": "c52ed7a465e1638e9ed87ea4b478615712ff5966",
-        "path": "README.md",
-        "sha256": "641fec799d3941306cced9dbc265ce6b84365a545452fceafbe73102c16d7b3c",
-        "authors": [
-          "Jarosław Grytczuk",
-          "Andrzej P. Kisielewicz",
-          "Krzysztof Przesławski"
-        ],
-        "locator": "arXiv 2611.12239 v1, page 21, Section 10, Question 10.1, first sentence. See also Section 2.1, equations (2.1) and (2.3) and Theorem 2.1.",
-        "prior_credit": "Grytczuk, Kisielewicz, and Przesławski ask the question and prove that each actual window partitions the set of all faces. Kisielewicz’s earlier fleet-code construction, Proposition 2.3 and its proof, supplies periodic realization after the incidence entries are converted to local origins. The pinned Trureturing formalization proves the full equivalence and was introduced in a commit attributed to Loning."
-      },
       "reading": {
         "en": {
           "statement": "A set of origins $T\\subseteq\\mathbb{Z}^d$ defines a discrete cube tiling when each lattice point belongs to exactly one translate $K_d+t$ with $t\\in T$. Write $\\Pi_a^T=\\{F_y:y\\in\\{-1,0,1\\}^d,\\ a-y\\in T\\}$ for the block seen from $a\\in\\mathbb{Z}^d$. Show that there exist a discrete cube tiling with origins $T$ and a shift $z\\in\\mathbb{Z}^d$ with\n$$\\mathcal Q=\\{\\Pi_{z+b}^T:b\\in K_d\\}$$\nif and only if there is a bijection $P:K_d\\to\\mathcal Q$ such that for all $b,c\\in K_d$ and $y,w\\in\\{-1,0,1\\}^d$,\n$$b-y=c-w\\ \\Longrightarrow\\ \\bigl(F_y\\in P(b)\\ \\Longleftrightarrow\\ F_w\\in P(c)\\bigr).$$",
@@ -37,7 +23,45 @@
           "title": "离散立方体平铺的单个窗口能产生哪些面划分族？",
           "value": "这条判据只用给定的有限面划分族便能判断它能否出现在一个窗口中。只需检验有限多个标号，就能判断是否存在整个整数格上的平铺。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "For dimension zero there is one lattice point, one bit vector, and one signed face. The one-block family containing that entire face is realizable, and the empty family fails both sides. The extreme signed coordinates give singleton factors, and relative origins fill the interval from minus one through two independently in each coordinate.",
+        "correspondence": {
+          "conclusion": "Existence of any discrete cube tiling and any shift whose unordered window family equals Q is equivalent to a bijective labeling of Q such that face memberships agree whenever the represented local origins agree.",
+          "correspondence": "The map vertex identifies bit functions with the vertices of the binary cube. Injectivity and range equality give a bijection onto Q. The signed face map is injective, so membership of an actual face in the image used for a window recovers the particular origin membership. Equality of origins after adding the common shift reduces to equality of the two relative origins.",
+          "definitions": "Section 2.1, especially equations (2.1) and (2.3), fixes the signed face and the window membership convention. The coordinate bounds in Target.lean define the same actual vertex sets. Each block is a set of those sets, and the window family is the set of resulting blocks.",
+          "hypotheses": "The dimension is natural and the candidate is an unordered set of blocks, each consisting of actual faces and partitioning the binary cube. The paper also describes the candidate as partitioning the full set of faces. Theorem 2.1 forces that property in every realization, and sufficiency forces it for any compatible labeling. Testing the larger input class gives a negative answer on every extra family.",
+          "reviewer": "site-review-MiU19ElLkamWyor7uaq6zVYeKTNSOv4S_i2wHwH-xUA",
+          "scope": "This is single-window realizability from Question 10.1, sentence one. The quantification allows arbitrary tiling origin sets. Coordinatewise period four is available for the constructed witness. The question about variation with the shift in a fixed tiling belongs to sentence two.",
+          "source_statement": "The first sentence of Question 10.1, arXiv 2611.12239 v1, printed page 21, asks which partitions of the face set into partitions of the binary cube arise as the collection at a single translate of the binary cube. The frozen manuscript gives an explicit if-and-only-if answer to that question."
+        },
+        "dependencies": "The target imports only Mathlib and defines the proposition. For necessity, Question 10.1 draws on Section 2.1 and Theorem 2.1 for face uniqueness and distinct blocks. For sufficiency, the minimal-partition argument in Kisielewicz's Proposition 2.3(a) and the periodic extension in part (b) apply after recovering compatible local origins. The pinned Trureturing theorem proves both directions via cover counts and has the reverse orientation of the target biconditional.",
+        "domains": "Points are integer functions on a finite dimension, labels and internal vertices are binary functions, and face words have coordinates minus one, zero, or one. Every block and the whole family are extensional sets. Tiling means unique covering of every point of the full integer lattice.",
+        "evidence": {
+          "audit_sha256": "097646331c5170c657e4a74ae5ac13ee2b0998559add1114d6ad037b8774825e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0ead18349ccdaafd245283395facfc9df42911176c74f72758fefa2998b0db69"
+        },
+        "nonvacuity": "Even-coordinate origins give a tiling in every dimension. At dimension one the resulting family consists of the full interval as one face and the two singleton faces as another block. Also at dimension one, the family containing only the full-interval block meets the block hypothesis and fails realizability and bijective labeling.",
+        "preparer": "site-publication-c52ed7a465e1638e9ed87ea4b478615712ff5966",
+        "reviewer": "site-review-MiU19ElLkamWyor7uaq6zVYeKTNSOv4S_i2wHwH-xUA",
+        "source_sha256": "641fec799d3941306cced9dbc265ce6b84365a545452fceafbe73102c16d7b3c",
+        "target_digest": "4dd925fd1acf9abecc51a683ef23a9bd79d6c1be482d18a6fd3baff90fa3f931"
+      },
+      "source": {
+        "authors": [
+          "Jarosław Grytczuk",
+          "Andrzej P. Kisielewicz",
+          "Krzysztof Przesławski"
+        ],
+        "locator": "arXiv 2611.12239 v1, page 21, Section 10, Question 10.1, first sentence. See also Section 2.1, equations (2.1) and (2.3) and Theorem 2.1.",
+        "path": "README.md",
+        "prior_credit": "Grytczuk, Kisielewicz, and Przesławski ask the question and prove that each actual window partitions the set of all faces. Kisielewicz’s earlier fleet-code construction, Proposition 2.3 and its proof, supplies periodic realization after the incidence entries are converted to local origins. The pinned Trureturing formalization proves the full equivalence and was introduced in a commit attributed to Loning.",
+        "revision": "c52ed7a465e1638e9ed87ea4b478615712ff5966",
+        "sha256": "641fec799d3941306cced9dbc265ce6b84365a545452fceafbe73102c16d7b3c"
+      },
+      "state": "ready",
+      "target_digest": "4dd925fd1acf9abecc51a683ef23a9bd79d6c1be482d18a6fd3baff90fa3f931"
     }
   }
 }
