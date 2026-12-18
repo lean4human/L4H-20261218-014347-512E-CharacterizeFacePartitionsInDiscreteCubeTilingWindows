@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-014347-512E-CharacterizeFacePartitionsInDiscreteCubeTilingWindows",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "4dd925fd1acf9abecc51a683ef23a9bd79d6c1be482d18a6fd3baff90fa3f931",
+      "source": {
+        "revision": "c52ed7a465e1638e9ed87ea4b478615712ff5966",
+        "path": "README.md",
+        "sha256": "641fec799d3941306cced9dbc265ce6b84365a545452fceafbe73102c16d7b3c",
+        "authors": [
+          "Jarosław Grytczuk",
+          "Andrzej P. Kisielewicz",
+          "Krzysztof Przesławski"
+        ],
+        "locator": "arXiv 2611.12239 v1, page 21, Section 10, Question 10.1, first sentence. See also Section 2.1, equations (2.1) and (2.3) and Theorem 2.1.",
+        "prior_credit": "Grytczuk, Kisielewicz, and Przesławski ask the question and prove that each actual window partitions the set of all faces. Kisielewicz’s earlier fleet-code construction, Proposition 2.3 and its proof, supplies periodic realization after the incidence entries are converted to local origins. The pinned Trureturing formalization proves the full equivalence and was introduced in a commit attributed to Loning."
+      },
+      "reading": {
+        "en": {
+          "statement": "A set of origins $T\\subseteq\\mathbb{Z}^d$ defines a discrete cube tiling when each lattice point belongs to exactly one translate $K_d+t$ with $t\\in T$. Write $\\Pi_a^T=\\{F_y:y\\in\\{-1,0,1\\}^d,\\ a-y\\in T\\}$ for the block seen from $a\\in\\mathbb{Z}^d$. Show that there exist a discrete cube tiling with origins $T$ and a shift $z\\in\\mathbb{Z}^d$ with\n$$\\mathcal Q=\\{\\Pi_{z+b}^T:b\\in K_d\\}$$\nif and only if there is a bijection $P:K_d\\to\\mathcal Q$ such that for all $b,c\\in K_d$ and $y,w\\in\\{-1,0,1\\}^d$,\n$$b-y=c-w\\ \\Longrightarrow\\ \\bigl(F_y\\in P(b)\\ \\Longleftrightarrow\\ F_w\\in P(c)\\bigr).$$",
+          "title": "Which families of face partitions arise in a discrete cube tiling window?",
+          "value": "The criterion decides realizability using only the finite family of actual faces. It replaces a search for a tiling of the entire integer lattice with a test of finitely many labelings."
+        },
+        "zh": {
+          "statement": "若每个整点恰好属于一个平移立方体 $K_d+t$（其中 $t\\in T$），就称原点集合 $T\\subseteq\\mathbb{Z}^d$ 给出一个离散立方体平铺。记从 $a\\in\\mathbb{Z}^d$ 看到的面划分为 $\\Pi_a^T=\\{F_y:y\\in\\{-1,0,1\\}^d,\\ a-y\\in T\\}$。证明存在一个原点集合为 $T$ 的离散立方体平铺和平移向量 $z\\in\\mathbb{Z}^d$，使得\n$$\\mathcal Q=\\{\\Pi_{z+b}^T:b\\in K_d\\}$$\n当且仅当存在双射 $P:K_d\\to\\mathcal Q$，使得对所有 $b,c\\in K_d$ 和 $y,w\\in\\{-1,0,1\\}^d$ 都有\n$$b-y=c-w\\ \\Longrightarrow\\ \\bigl(F_y\\in P(b)\\ \\Longleftrightarrow\\ F_w\\in P(c)\\bigr).$$",
+          "title": "离散立方体平铺的单个窗口能产生哪些面划分族？",
+          "value": "这条判据只用给定的有限面划分族便能判断它能否出现在一个窗口中。只需检验有限多个标号，就能判断是否存在整个整数格上的平铺。"
+        }
+      }
+    }
+  }
 }
